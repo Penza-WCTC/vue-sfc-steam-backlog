@@ -14,7 +14,7 @@ export default{
 
 <template>
     <form action="" class="row mt-3">
-        <div class="col">
+        <div class="col-9">
             <input type="text" aria-label="Searchbar" class="form-control">
         </div>
         <div class="col">

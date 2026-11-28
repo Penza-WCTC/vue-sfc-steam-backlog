@@ -1,6 +1,6 @@
 <script>
-import Book from '@/models/Book.js';
 import ApiSearchResult from './apiSearchResult.vue';
+import Book from '@/models/Book.js';
 import Album from '@/models/Album.js';
 import Game from '@/models/Game.js';
 
@@ -35,20 +35,21 @@ export default {
         filteredResults() {
             const resultsCopy = [...this.searchResults]
 
-            for (let index = 0; index < resultsCopy.length; index++) {
-                
+            for (let index = resultsCopy.length - 1; index > -1; index--) {
+
                 if (!this.filterChoices.showBook && resultsCopy[index].constructor == Book) {
+                    console.log(index,resultsCopy[index])
                     resultsCopy.splice(index, 1)
-                }
-                
-                if (!this.filterChoices.showAlbum && resultsCopy[index].constructor == Album) {
+                } else if (!this.filterChoices.showAlbum && resultsCopy[index].constructor == Album) {
+                    console.log(index,resultsCopy[index])
                     resultsCopy.splice(index, 1)
-                }
-                
-                if (!this.filterChoices.showGame && resultsCopy[index].constructor == Game) {
+                } else if (!this.filterChoices.showGame && resultsCopy[index].constructor == Game) {
+                    console.log(index,resultsCopy[index])
                     resultsCopy.splice(index, 1)
                 }
             }
+
+            console.log(resultsCopy)
 
             return resultsCopy
         }
