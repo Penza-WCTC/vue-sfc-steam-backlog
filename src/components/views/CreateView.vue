@@ -1,6 +1,6 @@
 <script>
-import apiSearchResult from '../createComponents/apiSearchResult.vue';
 import UserMediaItem from '../createComponents/userMediaItem.vue';
+import ApiSearchResultList from '../createComponents/apiSearchResultList.vue';
 
 import Book from '@/models/Book.js';
 import Album from '@/models/Album.js';
@@ -10,7 +10,7 @@ export default {
     name: "CreateView",
 
     components: {
-        apiSearchResult,
+        ApiSearchResultList,
         UserMediaItem
     },
 
@@ -64,13 +64,7 @@ export default {
     <div class="container">
         <div class="row">
             <div class="col-md px-3 pb-3 border border-2 g-3 bg-light rounded">
-
-                
-
-                <div class="row" v-for="result in filteredResults">
-                    <apiSearchResult :search-result="result" @move-this="moveThisData"></apiSearchResult>
-                </div>
-
+                <ApiSearchResultList :search-results="filteredResults" @move-this-data="moveThisData"></ApiSearchResultList>
             </div>
             <div class="col-md offset-md-1 px-3 pb-3 border border-2 g-3 bg-light rounded position-relative">
                 <div class="row" v-for="item in userTempLibrary">
