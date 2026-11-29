@@ -1,5 +1,5 @@
 <script>
-import UserMediaItem from '../createComponents/userMediaItem.vue';
+import UserMediaItemList from '../createComponents/userMediaItemList.vue';
 import ApiSearchResultList from '../createComponents/apiSearchResultList.vue';
 import ApiSearchBar from '../createComponents/apiSearchBar.vue';
 
@@ -9,7 +9,7 @@ export default {
     components: {
         ApiSearchResultList,
         ApiSearchBar,
-        UserMediaItem
+        UserMediaItemList
     },
 
     props: {
@@ -35,7 +35,10 @@ export default {
     },
 
     computed: {
+        // Computed properties for the API output.
+
         filteredResults() {
+            //instead of full library here, we would use the full API output.
             const filteredResults = [...this.fullLibrary]
 
             this.userTempLibrary.forEach(result => {
@@ -61,9 +64,7 @@ export default {
                 <ApiSearchResultList :search-results="filteredResults" @move-this-data="moveThisData"></ApiSearchResultList>
             </div>
             <div class="col-md offset-md-1 px-3 pb-3 border border-2 g-3 bg-light rounded position-relative">
-                <div class="row" v-for="item in userTempLibrary">
-                    <UserMediaItem :user-media="item" @delete-this="deleteThisData"></UserMediaItem>
-                </div>
+                <UserMediaItemList :user-media-list="this.userTempLibrary" @delete-this-data="deleteThisData"></UserMediaItemList>
                 <div class="d-flex justify-content-end sticky-bottom bottom-5">
                     <button class="btn btn-success mt-3" v-on:click="updateList">Save Changes</button>
                 </div>

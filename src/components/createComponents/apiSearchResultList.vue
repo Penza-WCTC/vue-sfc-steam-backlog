@@ -13,7 +13,11 @@ export default {
                 showBook: true,
                 showAlbum: true,
                 showGame: true
-            }
+            },
+
+            currentPage:0,
+
+            pageMaxLength:3,
         }
     },
 
@@ -28,7 +32,15 @@ export default {
     methods: {
         moveThisData(objToMove) {
             this.$emit('move-this-data', objToMove)
-        }
+        },
+
+        paginateLeft() {
+            this.currentPage--
+        },
+
+        paginateRight() {
+            this.currentPage++
+        },
     },
 
     computed: {
@@ -38,20 +50,23 @@ export default {
             for (let index = resultsCopy.length - 1; index > -1; index--) {
 
                 if (!this.filterChoices.showBook && resultsCopy[index].constructor == Book) {
-                    console.log(index,resultsCopy[index])
                     resultsCopy.splice(index, 1)
                 } else if (!this.filterChoices.showAlbum && resultsCopy[index].constructor == Album) {
-                    console.log(index,resultsCopy[index])
                     resultsCopy.splice(index, 1)
                 } else if (!this.filterChoices.showGame && resultsCopy[index].constructor == Game) {
-                    console.log(index,resultsCopy[index])
                     resultsCopy.splice(index, 1)
                 }
             }
 
-            console.log(resultsCopy)
+            this.currentPage = 0
 
             return resultsCopy
+        },
+
+        paginatedList() {
+            const paginatedList = [...this.filteredResults].splice(this.currentPage* this.pageMaxLength, this.pageMaxLength)
+
+            return paginatedList
         }
     }
 }
@@ -71,8 +86,14 @@ export default {
                     v-model="filterChoices.showGame">🎮 Game</label>
         </div>
 
-        <div class="row" v-for="result in filteredResults">
+        <div class="row" v-for="result in paginatedList">
             <apiSearchResult :search-result="result" @move-this="moveThisData"></apiSearchResult>
+        </div>
+
+        <div class="d-flex justify-content-around mt-3">
+            <button class="btn btn-secondary" :disabled="this.currentPage==0" v-on:click="paginateLeft">left</button>
+            <p>{{ this.currentPage+1 }}</p>
+            <button class="btn btn-secondary" :disabled="filteredResults.length - this.currentPage <= this.pageMaxLength" v-on:click="paginateRight">right</button>
         </div>
     </div>
 
