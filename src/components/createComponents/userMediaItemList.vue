@@ -12,7 +12,7 @@ export default {
         return {
             currentPage: 0,
 
-            pageMaxLength: 10,
+            pageMaxLength: 12,
         }
     },
 
@@ -53,10 +53,10 @@ export default {
         </div>
 
         <div class="d-flex justify-content-around mt-3">
-            <button class="btn btn-secondary" :disabled="this.currentPage == 0" v-on:click="paginateLeft">left</button>
-            <p>{{ this.currentPage + 1 }}</p>
-            <button class="btn btn-secondary" :disabled="this.userMediaList.length - this.currentPage <= this.pageMaxLength"
-                v-on:click="paginateRight">right</button>
+            <button class="btn btn-secondary" :disabled="currentPage == 0" v-on:click="paginateLeft">Prev Page</button>
+            <p>{{ currentPage + 1 }}</p>
+            <button class="btn btn-secondary" :disabled="userMediaList.length - currentPage*pageMaxLength <= pageMaxLength"
+                v-on:click="paginateRight">Next Page</button>
         </div>
     </div>
 

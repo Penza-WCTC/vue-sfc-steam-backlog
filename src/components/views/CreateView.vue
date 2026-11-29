@@ -18,7 +18,9 @@ export default {
 
     data: function () {
         return {
-            userTempLibrary: [...this.fullLibrary]
+            userTempLibrary: [...this.fullLibrary],
+            foundData: [],
+            resultsFound: '',
         }
     },
 
@@ -31,6 +33,18 @@ export default {
         },
         updateList() {
             this.$emit('update-full-library', [...this.userTempLibrary])
+        },
+        searchStart(){
+            this.resultsFound = 'pending'
+        },
+        manageResults(fullResults){
+            if(fullResults.length <= 0){
+                this.resultsFound = 'noResults'
+            }else{
+                this.resultsFound = 'resultsFound'
+
+                this.foundData = [...fullResults]
+            }
         }
     },
 
@@ -38,8 +52,7 @@ export default {
         // Computed properties for the API output.
 
         filteredResults() {
-            //instead of full library here, we would use the full API output.
-            const filteredResults = [...this.fullLibrary]
+            const filteredResults = [...this.foundData]
 
             this.userTempLibrary.forEach(result => {
                 const index = filteredResults.findIndex(r => r.name == result.name && r.constructor == result.constructor)
@@ -60,11 +73,33 @@ export default {
     <div class="container">
         <div class="row">
             <div class="col-md px-3 pb-3 border border-2 g-3 bg-light rounded">
-                <ApiSearchBar></ApiSearchBar>
-                <ApiSearchResultList :search-results="filteredResults" @move-this-data="moveThisData"></ApiSearchResultList>
+                <ApiSearchBar @searching="searchStart()" @searchResults="manageResults"></ApiSearchBar>
+
+                <div v-if="resultsFound == 'pending'">
+                    <p>Searching ...</p>
+                </div>
+
+                <div v-if="resultsFound == 'noResults'">
+                    <p>This will be a form</p>
+                </div>
+
+                <div v-if="resultsFound == 'resultsFound'">
+                    <ApiSearchResultList :search-results="filteredResults" @move-this-data="moveThisData"></ApiSearchResultList>
+                </div>
+
             </div>
             <div class="col-md offset-md-1 px-3 pb-3 border border-2 g-3 bg-light rounded position-relative">
-                <UserMediaItemList :user-media-list="this.userTempLibrary" @delete-this-data="deleteThisData"></UserMediaItemList>
+                <p class="fs-3 text-center mt-3 mb-0">Your List</p>
+                <hr class="my-0">
+                
+                <div v-if="userTempLibrary.length > 0">
+                    <UserMediaItemList :user-media-list="userTempLibrary" @delete-this-data="deleteThisData"></UserMediaItemList>
+                </div>
+
+                <div v-if="userTempLibrary.length <= 0">
+                    <p class="fs-6 text-center mt-3 mb-0">Your List is currently empty!</p>
+                </div>
+                
                 <div class="d-flex justify-content-end sticky-bottom bottom-5">
                     <button class="btn btn-success mt-3" v-on:click="updateList">Save Changes</button>
                 </div>

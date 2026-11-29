@@ -6,19 +6,25 @@ export default{
 
     methods:{
         sendSearch(){
-            //import each individual search things
+            const fullResults = []
+
+            this.$emit('searchResults',fullResults)
+        },
+
+        emitSearching(){
+            this.$emit('searching')
         },
     }
 }
 </script>
 
 <template>
-    <form action="" class="row mt-3">
+    <form class="row mt-3" @submit.prevent="sendSearch()">
         <div class="col-9">
             <input type="text" aria-label="Searchbar" class="form-control">
         </div>
         <div class="col">
-            <button class="btn btn-success">Search!</button>
+            <button class="btn btn-success" type="submit" v-on:click="emitSearching()">Search!</button>
         </div>
     </form>
 </template>

@@ -76,7 +76,7 @@ export default {
 <template>
 
     <div>
-        <div class="row">
+        <div class="row mt-3">
             <label class="col-md"><input type="checkbox" checked name="visibleFilters" value="showBook"
                     v-model="filterChoices.showBook">📖 Book</label>
             <label class="col-md"><input type="checkbox" checked name="visibleFilters" value="showAlbum"
@@ -91,9 +91,9 @@ export default {
         </div>
 
         <div class="d-flex justify-content-around mt-3">
-            <button class="btn btn-secondary" :disabled="this.currentPage==0" v-on:click="paginateLeft">left</button>
+            <button class="btn btn-secondary" :disabled="currentPage==0" v-on:click="paginateLeft">Prev Page</button>
             <p>{{ this.currentPage+1 }}</p>
-            <button class="btn btn-secondary" :disabled="filteredResults.length - this.currentPage <= this.pageMaxLength" v-on:click="paginateRight">right</button>
+            <button class="btn btn-secondary" :disabled="filteredResults.length - currentPage*pageMaxLength <= pageMaxLength" v-on:click="paginateRight">Next Page</button>
         </div>
     </div>
 
