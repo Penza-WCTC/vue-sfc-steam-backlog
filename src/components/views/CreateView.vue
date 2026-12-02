@@ -54,6 +54,8 @@ export default {
         filteredResults() {
             const filteredResults = [...this.foundData]
 
+            //figure out a way to .disable the objects rather then splicing them out
+
             this.userTempLibrary.forEach(result => {
                 const index = filteredResults.findIndex(r => r.name == result.name && r.constructor == result.constructor)
 
