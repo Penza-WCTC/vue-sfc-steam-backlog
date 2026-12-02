@@ -3,43 +3,59 @@ import Album from "@/models/Album";
 //search creates and returns a promise. Maybe make one large "promise handler" class?
 
 export default class ITunesApi {
-    static limitAmmount = 10;
+    limitAmmount = 10;
     
-    static url = "https://itunes.apple.com/search";
+    url = "https://itunes.apple.com/search";
 
     options = {
-    params: {
-        term: query,
-        country: 'us',
-        media: 'music',
-        limit: limitAmmount,
-    }}
+        params: {
+            term: 'test',
+            country: 'us',
+            media: 'music',
+            limit: this.limitAmmount,
+            entity: 'album',
+        }
+    }
 
     search(query = "",) {
 
-        this.options.query = query
+        this.options.params.term = query
 
         const results = fetch(this.url + '?' + new URLSearchParams(this.options.params).toString())
         .then(response => {
+            console.log("response=",response)
             return response.json();
         }
         )
         .then(data => {
-
+            console.log("data=",data.results)
             if(data.resultCount == 0){
                 throw new Error("There were no results")
             }else{
                 let returnedList = []
 
-                data.forEach(dataItem => {
-                    returnedList.push(new Album(dataItem.trackName,dataItem.artworkUrl100,['check','postman'],"check postman",dataItem.artistName,"ALBUM"))
+                data.results.forEach(dataItem => {
+                    
+                    let shortDesc = ""
+
+                    if(dataItem.trackCount >1){
+                        shortDesc = dataItem.collectionName+" is "+dataItem.trackCount+" tracks long. It costs $"+dataItem.collectionPrice+"."
+                    }else{
+                        shortDesc = dataItem.collectionName+" is "+dataItem.trackCount+" track long. It costs $"+dataItem.collectionPrice+"."
+                    }
+
+                    returnedList.push(new Album(dataItem.collectionName,dataItem.artworkUrl100,[dataItem.primaryGenreName],shortDesc,dataItem.artistName,"ALBUM"))
                 });
+
+                console.log("endList=",returnedList)
 
                 return returnedList
             }
 
-        }).catch(
-            //write this later
+        }).catch((err) => {
+            console.warn("Could not search:", err)
+            return []
+        }
         )
 
         return results

@@ -38,6 +38,8 @@ export default {
             this.resultsFound = 'pending'
         },
         manageResults(fullResults){
+            console.log("fullResultsSpot", fullResults)
+
             if(fullResults.length <= 0){
                 this.resultsFound = 'noResults'
             }else{
