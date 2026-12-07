@@ -1,11 +1,10 @@
 <script>
-import Game from "@/models/Game";
-import { onSnapshot, addDoc } from "firebase/firestore"
-import { db, mediaCollection, reviewCollection } from "@/firebase/index"
 import ActiveGameDisplay from "../selectedGameInfo/ActiveGameDisplay.vue";
+import Game from "@/models/Game";
 import Media from "@/models/Media.js";
 import Book from "@/models/Book.js";
 import Album from "@/models/Album.js";
+import FirebaseMediaCollection from "@/firebase/FirebaseMediaCollection.js";
 
 export default {
     name: "FirebaseTest",
@@ -17,21 +16,7 @@ export default {
     },
     methods: {
         loadRecords() {
-            onSnapshot(mediaCollection, (querySnapshot) => {
-                this.mediaCollection = []
-
-                querySnapshot.forEach(doc => {
-                    if (doc.data().type == "Game") {
-                        this.mediaCollection.push(Game.fromFirestore(doc))
-                    } else if (doc.data().type == "Album") {
-                        this.mediaCollection.push(Album.fromFirestore(doc))
-                    } else if (doc.data().type == "Book") {
-                        this.mediaCollection.push(Book.fromFirestore(doc))
-                    } else {
-                        this.mediaCollection.push(Media.fromFirestore(doc))
-                    }
-                })
-            })
+            FirebaseMediaCollection.fullBacklog(this.mediaCollection)
         },
         testAddRecords() {
             const tempdata = [
@@ -71,9 +56,8 @@ export default {
                 new Book("Inferno", "https://fcs-img.s3.amazonaws.com/1ebda62b-7f02-4fab-8e39-a5e6016ae6b4/466eec96-560c-4f00-b720-b18d0118fc06/XL.jpg", ["Fiction", "Classic"], "Dante’s Inferno follows Dante’s journey through the nine circles of Hell, guided by the Roman poet Virgil, where he witnesses the punishments of sinners. Along the way, the poem explores themes of sin, morality, justice, and redemption.", "Dante Alighieri", 400),
                 new Book("VEIL: The Secret Wars of the CIA 1981-1987", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWtUG2IJmgUmpBb_SZ3XdxpNYGX23uxhWOTQqzjTGtEw&s=10", ["Nonfiction", "Journalism"], "Based on hundreds of inside sources and secret documents, the author reveals the inner operations of the C.I.A., the world's largest and most sophisticated espionage apparatus, its players, and its clandestine relationships throughout the world", "Bob Woodward ", 543)]
 
-            tempdata.forEach(game => {
-                const objToSubmit = game.toFirestore()
-                addDoc(mediaCollection, objToSubmit)
+            tempdata.forEach(record => {
+                FirebaseMediaCollection.addToBacklog(record)
             });
         }
     },
@@ -86,8 +70,6 @@ export default {
 <template>
 
     <div>
-
-        <h1>hi</h1>
 
         <div v-for="record in mediaCollection">
             <ActiveGameDisplay :active-game="record"></ActiveGameDisplay>
