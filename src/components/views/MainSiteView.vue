@@ -6,6 +6,7 @@ import SteamImage from '@/components/SteamImage.vue';
 import ProgressBar from '@/components/ProgressBar.vue';
 import ActiveGameDisplay from '@/components/selectedGameInfo/ActiveGameDisplay.vue';
 import ReviewList from '@/components/reviewList/ReviewList.vue';
+import FirebaseReviewCollection from '@/firebase/FirebaseReviewCollection';
 
 export default {
     name: "MainSiteView",
@@ -50,6 +51,8 @@ export default {
 
         addReview(review) {
             console.log(review,"hi")
+
+            FirebaseReviewCollection.addReview(review)
 
             this.newReview = review;
             this.reviewList.add(this.currentUser,review)

@@ -12,7 +12,9 @@ class FirebaseMediaCollection {
         onSnapshot(this.mediaCollection, (querySnapshot) => {
             mediaCollection.splice(0)
 
+            
             querySnapshot.forEach(doc => {
+                console.log(doc)
                 if (doc.data().type == "Game") {
                     mediaCollection.push(Game.fromFirestore(doc))
                 } else if (doc.data().type == "Album") {

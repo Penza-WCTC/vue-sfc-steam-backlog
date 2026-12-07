@@ -1,3 +1,6 @@
+import Album from "./Album.js";
+import Book from "./Book.js";
+import Game from "./Game.js";
 import Media from "./Media.js"
 
 /**
@@ -60,7 +63,7 @@ export default class Review {
             ratingNumber: this.ratingNumber,
             completion: this.completion,
             review: this.review,
-            reviewedMedia: this.reviewedMedia,
+            reviewedMedia: this.reviewedMedia.toFirestore(),
             userId: this.userId,
             userName: this.userName,
             communityVote: this.communityVote
@@ -71,7 +74,20 @@ export default class Review {
 
     static fromFirestore(snapshot, options) {
         const data = snapshot.data(options)
-        const media = new Review(data.ratingNumber, data.completion, data.review, data.reviewedMedia, data.userId, data.userName)
+
+        let refreshedObject = new Media ("Unloaded Content", "", "", "")
+
+        if(data.reviewedMedia.type = "Game"){
+            refreshedObject = new Game(data.reviewedMedia.name,data.reviewedMedia.imageUrl,data.reviewedMedia.tags,data.reviewedMedia.shortDescription,data.reviewedMedia.achievementCount,data.reviewedMedia.developer)
+        }else if(data.reviewedMedia.type = "Album"){
+            refreshedObject = new Album(data.reviewedMedia.name,data.reviewedMedia.imageUrl,data.reviewedMedia.tags,data.reviewedMedia.shortDescription,data.reviewedMedia.artist,data.reviewedMedia.albumType)
+        }else if(data.reviewedMedia.type = "Book"){
+            refreshedObject = new Book(data.reviewedMedia.name,data.reviewedMedia.imageUrl,data.reviewedMedia.tags,data.reviewedMedia.shortDescription,data.reviewedMedia.author,data.reviewedMedia.pageCount)
+        }
+
+        const media = new Review(data.ratingNumber, data.completion, data.review, refreshedObject, data.userId, data.userName)
+
+
 
         media.id = snapshot.id
         media._path = snapshot.ref.path
