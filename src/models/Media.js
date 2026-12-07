@@ -35,6 +35,7 @@ export default class Media{
             image: this.imageUrl,
             tags: this.tags,
             description: this.shortDescription,
+            seen: this.seen,
         }
     }
 
@@ -44,6 +45,7 @@ export default class Media{
         const data  = snapshot.data(options)
         const media = new Media(data.name, data.image, data.tags, data.description)
 
+        media.seen = data.seen
         media.id = snapshot.id
         media._path = snapshot.ref.path
 

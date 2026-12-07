@@ -1,11 +1,11 @@
-import { onSnapshot, addDoc, getDocs, deleteDoc } from "firebase/firestore"
-import { mediaCollection } from "@/firebase/index"
+import { onSnapshot, addDoc, getDocs, deleteDoc, updateDoc, doc } from "firebase/firestore"
+import { db, mediaCollection } from "@/firebase/index"
 import Game from "@/models/Game"
 import Album from "@/models/Album"
 import Book from "@/models/Book"
 import Media from "@/models/Media"
 
-class FirebaseMediaCollection{
+class FirebaseMediaCollection {
     static mediaCollection = mediaCollection
 
     static fullBacklog(mediaCollection) {
@@ -25,26 +25,34 @@ class FirebaseMediaCollection{
             })
         })
     }
+ 
+    // idk if this is nessicary
+    // static updateSeen(objToUpdate, value) {
+    //     if (objToUpdate.id != '') {
+    //         let objDoc = doc(this.mediaCollection, objToUpdate.id)
+    //         updateDoc(objDoc, { seen: value }).then(console.log("success"))
+    //     }
+    // }
 
-    static addToBacklog(mediaObjToAdd){
+    static addToBacklog(mediaObjToAdd) {
         const objToSubmit = mediaObjToAdd.toFirestore()
         addDoc(this.mediaCollection, objToSubmit)
     }
 
     //this feels really really bad and like it would have a lot of calls for no reason (yikes)
-    static saveChanges(newList){
+    static saveChanges(newList) {
         getDocs(this.mediaCollection).then((data) =>
             data.forEach(doc => {
                 let deleteIt = true
-                
-                for (let i = newList.length -1; i >= 0; i--) {
-                    if(newList[i].id == doc.id){
+
+                for (let i = newList.length - 1; i >= 0; i--) {
+                    if (newList[i].id == doc.id) {
                         deleteIt = false
                         newList.splice(i, 1)
                     }
                 }
-                
-                if(deleteIt){
+
+                if (deleteIt) {
                     deleteDoc(doc.ref)
                 }
             })
