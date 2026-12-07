@@ -1,5 +1,5 @@
-import { onSnapshot, addDoc } from "firebase/firestore"
-import { db, mediaCollection } from "@/firebase/index"
+import { onSnapshot, addDoc, getDocs, deleteDoc } from "firebase/firestore"
+import { mediaCollection } from "@/firebase/index"
 import Game from "@/models/Game"
 import Album from "@/models/Album"
 import Book from "@/models/Book"
@@ -29,6 +29,31 @@ class FirebaseMediaCollection{
     static addToBacklog(mediaObjToAdd){
         const objToSubmit = mediaObjToAdd.toFirestore()
         addDoc(this.mediaCollection, objToSubmit)
+    }
+
+    //this feels really really bad and like it would have a lot of calls for no reason (yikes)
+    static saveChanges(newList){
+        getDocs(this.mediaCollection).then((data) =>
+            data.forEach(doc => {
+                let deleteIt = true
+                
+                for (let i = newList.length -1; i >= 0; i--) {
+                    if(newList[i].id == doc.id){
+                        deleteIt = false
+                        newList.splice(i, 1)
+                    }
+                }
+                
+                if(deleteIt){
+                    deleteDoc(doc.ref)
+                }
+            })
+
+        ).then(() =>
+            newList.forEach(doc => {
+                this.addToBacklog(doc)
+            })
+        )
     }
 }
 

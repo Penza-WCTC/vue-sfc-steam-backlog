@@ -2,6 +2,8 @@
 import UserMediaItemList from '../createComponents/userMediaItemList.vue';
 import ApiSearchResultList from '../createComponents/apiSearchResultList.vue';
 import ApiSearchBar from '../createComponents/apiSearchBar.vue';
+import FirebaseMediaCollection from '@/firebase/FirebaseMediaCollection.js';
+import Media from '@/models/Media.js';
 
 export default {
     name: "CreateView",
@@ -12,13 +14,9 @@ export default {
         UserMediaItemList
     },
 
-    props: {
-        fullLibrary: { type: Array }
-    },
-
     data: function () {
         return {
-            userTempLibrary: [...this.fullLibrary],
+            userTempLibrary: [new Media("Loading...","","","")],
             foundData: [],
             resultsFound: '',
         }
@@ -32,7 +30,7 @@ export default {
             this.userTempLibrary.splice((this.userTempLibrary.findIndex(o => o === objToDelete)), 1)
         },
         updateList() {
-            this.$emit('update-full-library', [...this.userTempLibrary])
+            FirebaseMediaCollection.saveChanges(this.userTempLibrary)
         },
         searchStart(){
             this.resultsFound = 'pending'
@@ -47,7 +45,7 @@ export default {
 
                 this.foundData = [...fullResults]
             }
-        }
+        },
     },
 
     computed: {
@@ -70,6 +68,9 @@ export default {
         }
     },
 
+    mounted: function() {
+        FirebaseMediaCollection.fullBacklog(this.userTempLibrary)
+    }
 }
 </script>
 
