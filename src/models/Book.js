@@ -22,4 +22,24 @@ export default class Book extends Media{
     creator(){
         return this.author
     }
+
+    toFirestore(){
+        const returnedObj = super.toFirestore() 
+
+        returnedObj.type = "Book"
+        returnedObj.author = this.author
+        returnedObj.pageCount = this.pageCount
+
+        return returnedObj
+    }
+
+    static fromFirestore(snapshot, options){
+        const data  = snapshot.data(options)
+        const media = new Book(data.name, data.image, data.tags, data.description, data.author, data.pageCount)
+
+        media.id = snapshot.id
+        media._path = snapshot.ref.path
+
+        return media
+    }
 }

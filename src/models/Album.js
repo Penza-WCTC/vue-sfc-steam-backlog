@@ -33,4 +33,23 @@ export default class Album extends Media{
         return this.artist
     }
 
+    toFirestore(){
+        const returnedObj = super.toFirestore() 
+
+        returnedObj.type = "Album"
+        returnedObj.artist = this.artist
+        returnedObj.albumType = this.albumType
+
+        return returnedObj
+    }
+
+    static fromFirestore(snapshot, options){
+        const data  = snapshot.data(options)
+        const media = new Album(data.name, data.image, data.tags, data.description, data.artist, data.albumType)
+
+        media.id = snapshot.id
+        media._path = snapshot.ref.path
+
+        return media
+    }
 }

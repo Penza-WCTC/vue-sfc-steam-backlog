@@ -11,6 +11,9 @@ import Media from "./Media.js"
  */
 export default class Review {
     constructor(ratingNumber, completion, review, reviewedMedia, userId, userName) {
+        this.id = '';
+        this._path = '';
+
         this.ratingNumber = ratingNumber ?? 0
 
         this.completion = completion ?? ""
@@ -46,9 +49,33 @@ export default class Review {
      * @param {String} review This is the user written text of the review.
      * @param {String} completion This is how far the user got, as described by user.
      */
-    edit(ratingNumber=this.ratingNumber, review=this.review, completion=this.review){
+    edit(ratingNumber = this.ratingNumber, review = this.review, completion = this.review) {
         this.ratingNumber = ratingNumber
         this.review = review
         this.completion = completion
+    }
+
+    toFirestore() {
+        return {
+            ratingNumber: this.ratingNumber,
+            completion: this.completion,
+            review: this.review,
+            reviewedMedia: this.reviewedMedia,
+            userId: this.userId,
+            userName: this.userName,
+            communityVote: this.communityVote
+        }
+    }
+
+    static collectionName = 'reviews'
+
+    static fromFirestore(snapshot, options) {
+        const data = snapshot.data(options)
+        const media = new Review(data.ratingNumber, data.completion, data.review, data.reviewedMedia, data.userId, data.userName)
+
+        media.id = snapshot.id
+        media._path = snapshot.ref.path
+
+        return media
     }
 }

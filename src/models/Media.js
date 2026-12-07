@@ -8,6 +8,9 @@
 */
 export default class Media{
     constructor(name,imageUrl,tags,shortDescription){
+        this.id = '';
+        this._path = '';
+
         this.name = name ?? "Unnamed Work"
 
         this.imageUrl = imageUrl ?? ""
@@ -21,5 +24,29 @@ export default class Media{
 
     creator() {
         return null;    
+    }
+
+    //Firebase Code
+
+    toFirestore() {
+        return {
+            name: this.name,
+            type: "Media",
+            image: this.imageUrl,
+            tags: this.tags,
+            description: this.shortDescription,
+        }
+    }
+
+    static collectionName = 'backlogList'
+
+    static fromFirestore(snapshot, options){
+        const data  = snapshot.data(options)
+        const media = new Media(data.name, data.image, data.tags, data.description)
+
+        media.id = snapshot.id
+        media._path = snapshot.ref.path
+
+        return media
     }
 }

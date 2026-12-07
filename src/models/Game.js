@@ -24,4 +24,27 @@ export default class Game extends Media{
     creator() {
         return this.developer;    
     }
+
+    toFirestore(){
+        const returnedObj = super.toFirestore() 
+
+        returnedObj.type = "Game"
+        returnedObj.achievementCount = this.achievementCount
+        returnedObj.hoursPlayed = this.hoursPlayed
+        returnedObj.developer = this.developer
+
+        return returnedObj
+    }
+    
+    static fromFirestore(snapshot, options){
+        const data  = snapshot.data(options)
+        const media = new Game(data.name, data.image, data.tags, data.description, data.achievementCount, data.developer)
+
+        media.hoursPlayed = snapshot.hoursPlayed
+
+        media.id = snapshot.id
+        media._path = snapshot.ref.path
+
+        return media
+    }
 }
