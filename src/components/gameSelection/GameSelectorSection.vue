@@ -37,7 +37,7 @@ export default {
 </script>
 
 <template>
-    <div class="container text-start pb-3 mb-4 ">
+    <div class="container text-start pb-3 mb-4">
         <div class=" px-3 pb-3 border border-2 row g-3 bg-light rounded">
             <steam-carousel-header :rerolls-allowed="5" @save-this="saveNewData" @save-this-now="saveNewDataNow"></steam-carousel-header>
 
