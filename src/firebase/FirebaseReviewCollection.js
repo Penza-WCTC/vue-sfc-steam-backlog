@@ -5,16 +5,6 @@ import Review from "@/models/Review"
 class FirebaseReviewCollection {
     static reviewCollection = reviewCollection
 
-    static allReviews(reviewCollection) {
-        onSnapshot(this.reviewCollection, (querySnapshot) => {
-            reviewCollection.splice(0)
-
-            querySnapshot.forEach(doc => {
-                reviewCollection.push(Review.fromFirestore(doc))
-            })
-        })
-    }
-
     static updateReview(reviewPath, newReview, newRating){
         updateDoc(doc(db, reviewPath), {
             ratingNumber: newRating,
@@ -37,6 +27,8 @@ class FirebaseReviewCollection {
     }
 
     static findReviewsByMedia(reviewList, mediaSearch){
+        reviewList.splice(0)
+        
         const tempToFirestore =  mediaSearch.toFirestore()
 
         const q = query(this.reviewCollection, where("reviewedMedia.name", "==", tempToFirestore.name), where("reviewedMedia.description", "==", tempToFirestore.description))

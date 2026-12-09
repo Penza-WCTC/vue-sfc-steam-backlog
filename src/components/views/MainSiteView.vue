@@ -86,14 +86,14 @@ export default {
     <div class="container">
         <div class="container">
             <progress-bar :progress-text="['Pick', 'Play', 'Review']"
-                :progress="[Boolean(!activeGame.name && !newReview.reviewedMedia), Boolean(activeGame.name), Boolean(newReview.reviewedMedia)]"></progress-bar>
+                :progress="[Boolean(!activeGame.activeMedia.name && !newReview.reviewedMedia), Boolean(activeGame.activeMedia.name), Boolean(newReview.reviewedMedia)]"></progress-bar>
         </div>
 
         <div id="view1" v-if="activeGame.activeMedia.name">
 
             <active-game-display :active-game="activeGame"></active-game-display>
 
-            <div class="container text-start pb-3 mb-2">
+            <!-- <div class="container text-start pb-3 mb-2">
                 <div class="px-3 pb-3 border border-2 row g-3 bg-light rounded">
                     <div class="col-md-6 col-xl-8 fs-4 d-flex flex-column justify-content-evenly">
                         <div class="row">
@@ -194,7 +194,7 @@ export default {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
             <!-- Button trigger modal -->
             <button type="button" class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -209,7 +209,7 @@ export default {
 
         <div id="view2" v-if="newReview.reviewedMedia">
             <div class="container text-center pt-2 pb-1 mb-4">
-                <p class="fs-4">Rate Reviews Below!</p>
+                <p class="fs-4">View Reviews Below!</p>
                 <hr>
             </div>
 
@@ -218,7 +218,7 @@ export default {
             <review-list :review-list="reviewList"></review-list>
 
             <div class="d-flex justify-content-end sticky-bottom bottom-5">
-                <button @click="clearReview" class="button btn btn-primary">Find your Next Game!</button>
+                <button @click="clearReview" class="button btn btn-primary">Find your Next Experience!</button>
             </div>
         </div>
 

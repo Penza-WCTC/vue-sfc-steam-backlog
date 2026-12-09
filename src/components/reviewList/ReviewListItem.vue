@@ -22,7 +22,7 @@ export default {
 <template>
     <div
         :class="{ 'container': true, 'pb-3': true, 'my-4': true, 'rounded': true, 'border': true, 'border-opacity-50': true, 'border-danger': review.ratingNumber < 3, 'border-success': review.ratingNumber > 2, 'py-3': true, 'px-1': true, 'bg-light': true, 'position-relative': true }">
-        <div class="position-absolute top-25 start-5">
+        <!-- <div class="position-absolute top-25 start-5">
             <p><i @click="review.communityVote++"
                     :class="{ 'bi': true, 'pointer': true, 'bi-arrow-up-circle': true }"></i></p>
             <div>
@@ -30,9 +30,9 @@ export default {
             </div>
             <p><i @click="review.communityVote--"
                     :class="{ 'bi': true, 'pointer': true, 'bi-arrow-down-circle': true }"></i></p>
-        </div>
-        <div class="row g-3">
-            <div class="col-md-2 offset-md-1 d-none d-md-block">
+        </div> -->
+        <div class="row g-3 d-flex justify-content-center">
+            <div class="col-md-2 d-none d-md-block">
                 <img :src="getSRC" :alt="getAlt" class="w-75 mx-auto border border-2 rounded-3">
             </div>
             <div class="col-md-9 offset-1 offset-md-0">

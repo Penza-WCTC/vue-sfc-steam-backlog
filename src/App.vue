@@ -1,40 +1,15 @@
 <script>
-import BacklogCollection from './models/BacklogCollection.js';
-
-import Album from './models/Album.js';
-import Book from './models/Book.js';
-import Game from './models/Game.js';
-import ReviewCollection from './models/ReviewCollection.js';
-import FirebaseMediaCollection from './firebase/FirebaseMediaCollection.js';
-import Media from './models/Media.js';
-import FirebaseReviewCollection from './firebase/FirebaseReviewCollection.js';
-import Review from './models/Review.js';
-
-
 export default {
     name: 'App',
 
     data: function () {
         return {
-            reviewData: [new Review(1, "", "", new Media("loading...","","",""), 1, "loading...")
-            ],
-
             currentUser: {
                 name: "testUser",
                 id: "123123123123123123",
             },
         }
     },
-
-    computed: {
-        reviewList(){
-            return ReviewCollection(this.reviewData);
-        }
-    },
-
-    mounted: function(){
-        FirebaseReviewCollection.allReviews(this.reviewData)
-    }
 }
 </script>
 
@@ -48,21 +23,29 @@ export default {
                         class="d-inline-block align-text-top">
                 </router-link>
                 <div class="justify-content-end">
-                    <router-link to="/create">
-                        <p class="text-black">Create</p>
-                    </router-link>
-                    
-                    <router-link to="/profile">
-                        <p class="text-black">Profile</p>
-                    </router-link></div>
+                    <div class="row">
+                        <div class="col-6">
+                            
+                            <router-link to="/create">
+                                <p class="text-black">Create</p>
+                            </router-link>
+                        </div>
+                        
+                        <div class="col-6">
+
+                            <router-link to="/profile">
+                                <p class="text-black">Profile</p>
+                            </router-link></div>
+                        </div>
+                        </div>
             </div>
         </nav>
 
         <div class="container-fluid">
-            <router-view :review-list="reviewList" :current-user="currentUser"/>
+            <router-view :current-user="currentUser"/>
         </div>
 
-        <footer class="d-flex justify-content-center bg-secondary pt-2 mt-5">
+        <footer class="d-flex justify-content-center bg-secondary pt-1 mb-0 pb-1 fixed-bottom">
             <p>
                 Steam Backlog - Kyle Penza <i class="bi bi-c-circle"></i>2025
             </p>

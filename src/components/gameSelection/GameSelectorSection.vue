@@ -43,7 +43,7 @@ export default {
 
             <game-description :active-game="activeGame"></game-description>
 
-            <div class="row mb-1">
+            <!-- <div class="row mb-1">
                 <div class="col-md bg-secondary bg-opacity-10 border rounded border-1 border-opacity-50 border-success mb-2">
                     <div class="row mt-2 px-2">
                         <div class="col">
@@ -93,9 +93,9 @@ export default {
                         </p>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
-            <button class="button btn btn-success" @click="$emit('save-this-game', activeGame)">Select
+            <button class="button btn btn-success mt-5" @click="$emit('save-this-game', activeGame)">Select
                 {{nameOfActive}}!</button>
         </div>
     </div>
