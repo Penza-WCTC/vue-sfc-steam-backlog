@@ -13,6 +13,7 @@ export default {
 
     props: {
         reviewList: { type: Array, required: true },
+        currentUser: {type: Object}
     },
 
     components: {
@@ -29,11 +30,6 @@ export default {
             activeGame: {},
 
             newReview: {},
-
-            currentUser: {
-                name: "testUser",
-                id: "123123123123123123",
-            },
         }
     },
 

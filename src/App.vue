@@ -19,6 +19,10 @@ export default {
             reviewData: [new Review(1, "", "", new Media("loading...","","",""), 1, "loading...")
             ],
 
+            currentUser: {
+                name: "testUser",
+                id: "123123123123123123",
+            },
         }
     },
 
@@ -55,7 +59,7 @@ export default {
         </nav>
 
         <div class="container-fluid">
-            <router-view :review-list="reviewList"/>
+            <router-view :review-list="reviewList" :current-user="currentUser"/>
         </div>
 
         <footer class="d-flex justify-content-center bg-secondary pt-2 mt-5">
