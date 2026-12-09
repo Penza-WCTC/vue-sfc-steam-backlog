@@ -65,6 +65,10 @@ class FirebaseMediaCollection {
         addDoc(this.mediaCollection, objToSubmit)
     }
 
+    static deleteFromBacklog(mediaPath){
+        deleteDoc(doc(db, mediaPath))
+    }
+
     //this feels really really bad and like it would have a lot of calls for no reason (yikes)
     static saveChanges(newList) {
         getDocs(this.mediaCollection).then((data) =>

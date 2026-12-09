@@ -22,5 +22,6 @@ const db = getFirestore(app);
 // const userCollection = collection(db, 'users');
 const mediaCollection = collection(db, 'backlogList');
 const reviewCollection = collection(db, 'reviews')
+const activeCollection = collection(db, 'active')
 
-export {db, mediaCollection, reviewCollection}
+export {db, mediaCollection, reviewCollection, activeCollection}

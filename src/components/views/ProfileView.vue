@@ -129,7 +129,7 @@ export default {
                                     <p class="fs-6">{{ review.review }}</p>
                                 </div>
                                 <div class="col" v-if="!review.review">
-                                    <p class="fs-6">This user has chosen to keep thier thoughts to themselves</p>
+                                    <p class="fs-6">This user has chosen to keep their thoughts to themselves</p>
                                 </div>
                                 <div class="d-flex justify-content-end">
                                     <p class="p-2"><i class="bi bi-trash-fill pointer" @click="removeItem(review)"></i>

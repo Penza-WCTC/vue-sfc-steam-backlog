@@ -7,6 +7,8 @@ import ProgressBar from '@/components/ProgressBar.vue';
 import ActiveGameDisplay from '@/components/selectedGameInfo/ActiveGameDisplay.vue';
 import ReviewList from '@/components/reviewList/ReviewList.vue';
 import FirebaseReviewCollection from '@/firebase/FirebaseReviewCollection';
+import FirebaseActiveCollection from '@/firebase/FirebaseActiveCollection';
+import FirebaseMediaCollection from '@/firebase/FirebaseMediaCollection';
 
 export default {
     name: "MainSiteView",
@@ -27,7 +29,11 @@ export default {
 
     data: function () {
         return {
-            activeGame: {},
+            activeGame: {
+                activeMedia:{
+                    name : ""
+                }
+            },
 
             newReview: {},
         }
@@ -35,9 +41,11 @@ export default {
 
     methods: {
         setActiveGame(activeGame) {
-            this.activeGame = activeGame;
+            this.activeGame.activeMedia = activeGame;
 
-            this.activeGame.selectedDate = new Date().toLocaleDateString();
+            this.activeGame.selectedDate = new Date();
+
+            FirebaseActiveCollection.addToFirebase(activeGame, this.activeGame.selectedDate)
         },
 
         clearReview() {
@@ -48,15 +56,23 @@ export default {
             console.log(review,"hi")
 
             FirebaseReviewCollection.addReview(review)
+            FirebaseMediaCollection.deleteFromBacklog(this.activeGame.activeMedia._path)
+            FirebaseActiveCollection.removeFromFirebase()
 
             this.newReview = review;
             this.reviewList.add(this.currentUser,review)
 
-            this.activeGame = {}
+            this.activeGame = {
+                activeMedia:{
+                    name : ""
+                }
+            }
         },
     },
 
-
+    mounted: function() {
+        FirebaseActiveCollection.getActive(this.activeGame)
+    }
 }
 </script>
 
@@ -67,7 +83,7 @@ export default {
                 :progress="[Boolean(!activeGame.name && !newReview.reviewedMedia), Boolean(activeGame.name), Boolean(newReview.reviewedMedia)]"></progress-bar>
         </div>
 
-        <div id="view1" v-if="activeGame.name">
+        <div id="view1" v-if="activeGame.activeMedia.name">
 
             <active-game-display :active-game="activeGame"></active-game-display>
 
@@ -181,7 +197,7 @@ export default {
 
             <!-- Modal -->
             <add-review-modal @add-review="addReview" :user-object="currentUser"
-                :active-game="activeGame"></add-review-modal>
+                :active-game="activeGame.activeMedia"></add-review-modal>
 
         </div>
 
@@ -201,6 +217,6 @@ export default {
         </div>
 
         <game-selector-section @save-this-game="setActiveGame"
-            v-if="!activeGame.name && !newReview.reviewedMedia"></game-selector-section>
+            v-if="!activeGame.activeMedia.name && !newReview.reviewedMedia"></game-selector-section>
     </div>
 </template>

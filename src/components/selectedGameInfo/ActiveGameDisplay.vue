@@ -18,22 +18,22 @@ export default {
 
     computed:{
         firstAdaptiveSection(){
-            if(this.activeGame.constructor == Game){
-                return this.activeGame.hoursPlayed+" Hours"
-            }else if(this.activeGame.constructor == Album){
-                return "Written By "+this.activeGame.artist
-            }else if(this.activeGame.constructor == Book){
-                return "Written By "+this.activeGame.author
+            if(this.activeGame.activeMedia.constructor == Game){
+                return this.activeGame.activeMedia.hoursPlayed+" Hours"
+            }else if(this.activeGame.activeMedia.constructor == Album){
+                return "Written By "+this.activeGame.activeMedia.artist
+            }else if(this.activeGame.activeMedia.constructor == Book){
+                return "Written By "+this.activeGame.activeMedia.author
             }
         },
 
         secondAdaptiveSection(){
-            if(this.activeGame.constructor == Game){
-                return this.activeGame.achievementCount+ " Achievements"
-            }else if(this.activeGame.constructor == Album){
-                return this.activeGame.albumType
-            }else if(this.activeGame.constructor == Book){
-                return this.activeGame.pageCount+ " Pages"
+            if(this.activeGame.activeMedia.constructor == Game){
+                return this.activeGame.activeMedia.achievementCount+ " Achievements"
+            }else if(this.activeGame.activeMedia.constructor == Album){
+                return this.activeGame.activeMedia.albumType
+            }else if(this.activeGame.activeMedia.constructor == Book){
+                return this.activeGame.activeMedia.pageCount+ " Pages"
             }
         }
     }
@@ -45,17 +45,17 @@ export default {
     <div class="container text-start pb-3 mb-4">
         <div class="px-3 pb-3 border border-2 row g-3 bg-light rounded">
             <div class="col-md-3 d-flex justify-content-center">
-                <steam-image :image-url="activeGame.imageUrl" :game-name="activeGame.name"
+                <steam-image :image-url="activeGame.activeMedia.imageUrl" :game-name="activeGame.activeMedia.name"
                     class="img-fluid" style="max-height: 250px;"></steam-image>
             </div>
 
             <div class="col-md-9 d-flex flex-column justify-content-evenly">
                 <div class="row">
                     <div class="col-sm-6">
-                        <p class="fs-4">{{ activeGame.name }}</p>
+                        <p class="fs-4">{{ activeGame.activeMedia.name }}</p>
                     </div>
                     <div class="col-sm-6">
-                        <p class="fs-4">Started {{ activeGame.selectedDate }}</p>
+                        <p class="fs-4">Started {{ activeGame.selectedDate.toLocaleDateString() }}</p>
                     </div>
                 </div>
                 <div class="row">
@@ -75,7 +75,7 @@ export default {
                         <p class="fs-5">Tags:</p>
                     </div>
                     <div class="col-12 fs-6">
-                        <p class="px-2 py-1 rounded-pill bg-info d-inline-block me-1" v-for="tag in activeGame.tags">
+                        <p class="px-2 py-1 rounded-pill bg-info d-inline-block me-1" v-for="tag in activeGame.activeMedia.tags">
                             {{ tag }}</p>
                     </div>
                 </div>
