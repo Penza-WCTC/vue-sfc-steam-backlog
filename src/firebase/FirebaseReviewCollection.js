@@ -37,7 +37,9 @@ class FirebaseReviewCollection {
     }
 
     static findReviewsByMedia(reviewList, mediaSearch){
-        const q = query(this.reviewCollection, where("reviewedMedia", "==", mediaSearch.toFirestore()))
+        const tempToFirestore =  mediaSearch.toFirestore()
+
+        const q = query(this.reviewCollection, where("reviewedMedia.name", "==", tempToFirestore.name), where("reviewedMedia.description", "==", tempToFirestore.description))
 
         getDocs(q).then((data) => {
             data.forEach(review => {
