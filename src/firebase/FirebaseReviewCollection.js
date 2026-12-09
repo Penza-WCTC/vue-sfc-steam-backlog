@@ -36,6 +36,16 @@ class FirebaseReviewCollection {
         })
     }
 
+    static findReviewsByMedia(reviewList, mediaSearch){
+        const q = query(this.reviewCollection, where("reviewedMedia", "==", mediaSearch.toFirestore()))
+
+        getDocs(q).then((data) => {
+            data.forEach(review => {
+                reviewList.push(Review.fromFirestore(review))
+            });
+        })
+    }
+
     static addReview(reviewToAdd){
         const reviewToSubmit = reviewToAdd.toFirestore()
         addDoc(this.reviewCollection, reviewToSubmit)

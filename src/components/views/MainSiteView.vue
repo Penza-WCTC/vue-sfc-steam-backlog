@@ -1,6 +1,7 @@
 <script>
 import Game from '@/models/Game';
 import GameSelectorSection from '@/components/gameSelection/GameSelectorSection.vue';
+import ReviewCollection from '@/models/ReviewCollection';
 import AddReviewModal from '@/components/reviewList/AddReviewModal.vue';
 import SteamImage from '@/components/SteamImage.vue';
 import ProgressBar from '@/components/ProgressBar.vue';
@@ -14,7 +15,6 @@ export default {
     name: "MainSiteView",
 
     props: {
-        reviewList: { type: Array, required: true },
         currentUser: {type: Object}
     },
 
@@ -35,6 +35,8 @@ export default {
                 }
             },
 
+            reviewList: [],
+
             newReview: {},
         }
     },
@@ -42,6 +44,8 @@ export default {
     methods: {
         setActiveGame(activeGame) {
             this.activeGame.activeMedia = activeGame;
+
+            this.activeGame.activeMedia.seen = true;
 
             this.activeGame.selectedDate = new Date();
 
@@ -56,11 +60,11 @@ export default {
             console.log(review,"hi")
 
             FirebaseReviewCollection.addReview(review)
+            FirebaseReviewCollection.findReviewsByMedia(this.reviewList, this.activeGame.activeMedia)
             FirebaseMediaCollection.deleteFromBacklog(this.activeGame.activeMedia._path)
             FirebaseActiveCollection.removeFromFirebase()
 
             this.newReview = review;
-            this.reviewList.add(this.currentUser,review)
 
             this.activeGame = {
                 activeMedia:{
@@ -72,6 +76,8 @@ export default {
 
     mounted: function() {
         FirebaseActiveCollection.getActive(this.activeGame)
+
+        this.reviewList = ReviewCollection(this.reviewList)
     }
 }
 </script>
@@ -209,7 +215,7 @@ export default {
 
             <!-- list component to put a compression on this list to squish down the elements -->
 
-            <review-list :review-list="reviewList.getByMedia(newReview.reviewedMedia)"></review-list>
+            <review-list :review-list="reviewList"></review-list>
 
             <div class="d-flex justify-content-end sticky-bottom bottom-5">
                 <button @click="clearReview" class="button btn btn-primary">Find your Next Game!</button>

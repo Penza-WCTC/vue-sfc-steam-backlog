@@ -90,8 +90,8 @@ export default {
                     <p>Searching ...</p>
                 </div>
 
-                <div v-if="resultsFound == 'noResults'">
-                    <p>This will be a form</p>
+                <div class="d-flex justify-content-center" v-if="resultsFound == 'noResults'">
+                    <p class="mt-3">No results found!</p>
                 </div>
 
                 <div v-if="resultsFound == 'resultsFound'">
