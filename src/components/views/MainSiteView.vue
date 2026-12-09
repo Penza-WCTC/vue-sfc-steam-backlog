@@ -13,7 +13,6 @@ export default {
 
     props: {
         reviewList: { type: Array, required: true },
-        fullLibrary: { type: Array }
     },
 
     components: {
@@ -205,7 +204,7 @@ export default {
             </div>
         </div>
 
-        <game-selector-section :full-library="fullLibrary" @save-this-game="setActiveGame"
+        <game-selector-section @save-this-game="setActiveGame"
             v-if="!activeGame.name && !newReview.reviewedMedia"></game-selector-section>
     </div>
 </template>

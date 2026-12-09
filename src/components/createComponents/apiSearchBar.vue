@@ -35,7 +35,7 @@ export default {
 
 <template>
     <form class="row mt-3" @submit.prevent="sendSearch">
-        <div class="col-9">
+        <div class="col-7 col-md-9">
             <input type="text" v-model="searchQuery" aria-label="Searchbar" class="form-control">
         </div>
         <div class="col">

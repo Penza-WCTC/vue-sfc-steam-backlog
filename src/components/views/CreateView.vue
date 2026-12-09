@@ -19,6 +19,7 @@ export default {
             userTempLibrary: [new Media("Loading...","","","")],
             foundData: [],
             resultsFound: '',
+            userWarned: false,
         }
     },
 
@@ -27,7 +28,12 @@ export default {
             this.userTempLibrary.push(objToMove)
         },
         deleteThisData(objToDelete) {
-            this.userTempLibrary.splice((this.userTempLibrary.findIndex(o => o === objToDelete)), 1)
+            if(!this.userWarned){
+                this.userWarned = true
+                alert("By clicking on this item, you are temporarly deleting it from your list. Changes don't go into effect until you have saved.")
+            }else{
+                this.userTempLibrary.splice((this.userTempLibrary.findIndex(o => o === objToDelete)), 1)
+            }
         },
         updateList() {
             FirebaseMediaCollection.saveChanges(this.userTempLibrary)

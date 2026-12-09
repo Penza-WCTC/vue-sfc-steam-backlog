@@ -19,22 +19,16 @@ export default {
             reviewData: [new Review(1, "", "", new Media("loading...","","",""), 1, "loading...")
             ],
 
-            allData: [new Media("loading...","","","")],
         }
     },
 
     computed: {
-        fullLibrary() {
-            return BacklogCollection(this.allData);
-        },
-
         reviewList(){
             return ReviewCollection(this.reviewData);
         }
     },
 
     mounted: function(){
-        FirebaseMediaCollection.fullBacklog(this.allData)
         FirebaseReviewCollection.allReviews(this.reviewData)
     }
 }
@@ -61,7 +55,7 @@ export default {
         </nav>
 
         <div class="container-fluid">
-            <router-view :review-list="reviewList" :full-library="fullLibrary"/>
+            <router-view :review-list="reviewList"/>
         </div>
 
         <footer class="d-flex justify-content-center bg-secondary pt-2 mt-5">

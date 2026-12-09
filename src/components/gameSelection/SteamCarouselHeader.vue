@@ -5,6 +5,8 @@ import Book from '@/models/Book.js';
 
 import ImageCarousel from './ImageCarousel.vue';
 import SteamImage from '@/components/SteamImage.vue';
+import FirebaseMediaCollection from '@/firebase/FirebaseMediaCollection.js';
+import BacklogCollection from '@/models/BacklogCollection.js';
 
 export default {
     name: "SteammCarouselHeader",
@@ -16,12 +18,13 @@ export default {
 
     props: {
         rerollsAllowed: { type: Number, default: 5 },
-        fullLibrary: { type: Array, required: true },
     },
 
     data: function () {
         return {
             rerollsLeft: this.rerollsAllowed + 1,
+
+            fullLibrary: [],
 
             activeSelection: [{ name: "hi", imageUrl: "" }, { name: "hi", imageUrl: "" }, { name: "hi", imageUrl: "" }, { name: "hi", imageUrl: "" }, { name: "hi", imageUrl: "" }],
         };
@@ -38,6 +41,10 @@ export default {
             }
         },
 
+        pickForMe() {
+            this.$emit('save-this-now', this.fullLibrary.getUnseenRandom());
+        },
+
         shiftListRight() {
             const holder = this.activeSelection.shift();
             this.activeSelection.push(holder);
@@ -50,7 +57,7 @@ export default {
     },
 
     mounted() {
-        this.getRandomGames()
+        FirebaseMediaCollection.smallBacklog(BacklogCollection(this.fullLibrary), this.getRandomGames)
     },
 
     watch: {
@@ -69,8 +76,8 @@ export default {
     <div>
         <image-carousel>
             <template v-slot:mobile-image>
-                <steam-image :image-url="activeSelection[0].imageUrl" 
-                :game-name="activeSelection[0].name"></steam-image>
+                <steam-image :image-url="activeSelection[0].imageUrl"
+                    :game-name="activeSelection[0].name"></steam-image>
             </template>
             <template v-slot:back-left>
                 <steam-image :image-url="activeSelection[3].imageUrl"
@@ -95,12 +102,16 @@ export default {
         </image-carousel>
         <div class="d-flex justify-content-evenly">
             <button @click="shiftListLeft" class="button btn btn-primary"><i class="bi bi-arrow-left"></i></button>
-            <button @click="getRandomGames" type="button" class="btn btn-success position-relative">
-                Re-Roll All
+            <button @click="getRandomGames" v-if="rerollsLeft > 0" type="button"
+                class="btn btn-success position-relative">
+                Roll All
                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">
                     {{ rerollsLeft }}
                     <span class="visually-hidden">Re-rolls left</span>
                 </span>
+            </button>
+            <button @click="pickForMe" v-if="rerollsLeft == 0" type="button" class="btn btn-success position-relative">
+                Pick for me
             </button>
             <button @click="shiftListRight" class="button btn btn-primary"><i class="bi bi-arrow-right"></i></button>
         </div>

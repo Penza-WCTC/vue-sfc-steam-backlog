@@ -37,8 +37,8 @@ export default {
     },
 
     computed:{
-        typeOfActive(){
-            return this.activeGame.constructor.name;
+        nameOfActive(){
+            return this.activeGame.name;
         }
     }
 }
@@ -49,7 +49,7 @@ export default {
         <div class="modal-dialog">
             <div class="modal-content bg-primary-subtle">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Review {{ typeOfActive }}</h1>
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Review {{ nameOfActive }}</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">

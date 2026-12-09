@@ -9,9 +9,6 @@ export default {
         GameDescription
     },
 
-    props:{
-        fullLibrary:{type: Array}
-    },  
 
     data: function () {
         return {
@@ -23,12 +20,17 @@ export default {
     methods: {
         saveNewData(newData) {
             this.activeGame = newData;
+        },
+        saveNewDataNow(newData) {
+            this.activeGame = newData
+
+            this.$emit('save-this-game', this.activeGame)
         }
     },
 
     computed:{
-        typeOfActive(){
-            return this.activeGame.constructor.name;
+        nameOfActive(){
+            return this.activeGame.name;
         }
     }
 }
@@ -37,7 +39,7 @@ export default {
 <template>
     <div class="container text-start pb-3 mb-4 ">
         <div class=" px-3 pb-3 border border-2 row g-3 bg-light rounded">
-            <steam-carousel-header :rerolls-allowed="5" :full-library="fullLibrary" @save-this="saveNewData"></steam-carousel-header>
+            <steam-carousel-header :rerolls-allowed="5" @save-this="saveNewData" @save-this-now="saveNewDataNow"></steam-carousel-header>
 
             <game-description :active-game="activeGame"></game-description>
 
@@ -93,8 +95,8 @@ export default {
                 </div>
             </div>
 
-            <button class="button btn btn-success" @click="$emit('save-this-game', activeGame)">Select This
-                {{typeOfActive}}!</button>
+            <button class="button btn btn-success" @click="$emit('save-this-game', activeGame)">Select
+                {{nameOfActive}}!</button>
         </div>
     </div>
 </template>

@@ -1,4 +1,4 @@
-import { onSnapshot, addDoc, getDocs, deleteDoc, updateDoc, doc } from "firebase/firestore"
+import { onSnapshot, addDoc, getDocs, deleteDoc, updateDoc, doc, query, limit, startAfter } from "firebase/firestore"
 import { db, mediaCollection } from "@/firebase/index"
 import Game from "@/models/Game"
 import Album from "@/models/Album"
@@ -12,9 +12,7 @@ class FirebaseMediaCollection {
         onSnapshot(this.mediaCollection, (querySnapshot) => {
             mediaCollection.splice(0)
 
-            
             querySnapshot.forEach(doc => {
-                console.log(doc)
                 if (doc.data().type == "Game") {
                     mediaCollection.push(Game.fromFirestore(doc))
                 } else if (doc.data().type == "Album") {
@@ -25,6 +23,32 @@ class FirebaseMediaCollection {
                     mediaCollection.push(Media.fromFirestore(doc))
                 }
             })
+        })
+    }
+
+    static smallBacklog(mediaCollection, callback){
+        const q = query(this.mediaCollection, limit(50))
+
+        onSnapshot(q, (querySnapshot) => {
+            mediaCollection.splice(0)
+
+            console.log('BACKLOG LOADED')
+            
+            querySnapshot.forEach(doc => {
+                if (doc.data().type == "Game") {
+                    mediaCollection.push(Game.fromFirestore(doc))
+                } else if (doc.data().type == "Album") {
+                    mediaCollection.push(Album.fromFirestore(doc))
+                } else if (doc.data().type == "Book") {
+                    mediaCollection.push(Book.fromFirestore(doc))
+                } else {
+                    mediaCollection.push(Media.fromFirestore(doc))
+                }
+            })
+
+            if(callback){
+                callback()
+            }
         })
     }
  
